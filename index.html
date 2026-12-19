@@ -3,20 +3,418 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Saurabh Bhardwaj | COPA Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --heading-color: #1e293b;
+            --accent: #38bdf8;
+            --nav-bg: #1e293b;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --heading-color: #38bdf8;
+            --nav-bg: #020617;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--nav-bg);
+            color: #fff;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            background-color: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 5px solid var(--accent);
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+            background: #334155;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .hero span {
+            color: var(--accent);
+        }
+
+        #typing-text {
+            font-size: 20px;
+            color: #cbd5e1;
+            min-height: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0f172a;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background-color: #22c55e;
+            color: #fff;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .title-center {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        section h2.section-title {
+            font-size: 28px;
+            color: var(--heading-color);
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .card-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .edu-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 25px;
+            text-align: left;
+        }
+
+        .college-img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+
+        .edu-details {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .edu-details h3 {
+            color: var(--heading-color);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .subject-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .subject-tag {
+            background-color: var(--accent);
+            color: #0f172a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: var(--heading-color);
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: left;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .contact-info p {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--nav-bg);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Inline Javascript</h1>
-    <button onclick="alert('hello saurabh bhardwaj how are you')">click here</button>
-    <button onclick="alert('hello saurabh bhardwaj how are you')">Learn mere</button>
-    <h1>Internal Javascript</h1>
-   
-</body>
-<script>
-    Document.write("hello")
-</script>
- <h1>External Javascript</h1>
-    <script src="./main.js"></script>
-    <button onclick="showdata()">click</button>
 
+    <header>
+        <h1>Saurabh Bhardwaj</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-btn" id="themeToggle" type="button" onclick="toggleTheme()">🌙 Dark</button>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <!-- Yahan aapki photo ka asli naam lagaya gaya hai -->
+        <img src="WhatsApp Image 2026-12-18 at 1.27.48 PM.jpg" alt="Saurabh Bhardwaj" class="profile-img">
+        <h2>Hi, I'm <span>Saurabh Bhardwaj</span></h2>
+        <div id="typing-text">Trade: COPA (Computer Operator & Programming Assistant)</div>
+        <p>📍 Gurwat, Rajapur, Varanasi, Uttar Pradesh</p>
+        <a href="tel:+918808826068" class="btn">📞 Call Me</a>
+        <a href="https://wa.me/918808826068" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp</a>
+    </div>
+
+    <section id="about">
+        <div class="title-center">
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="card-box">
+            <p>Mera naam <strong>Saurabh Bhardwaj</strong> hai aur main <strong>Gurwat, Rajapur, Varanasi</strong> ka rehne wala hoon. Mera trade <strong>COPA (Computer Operator and Programming Assistant)</strong> hai. Mujhe computer operations, MS Office, data entry, web designing (HTML, CSS, JavaScript), aur basic database ki acchi jaankari hai.</p>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="title-center">
+            <h2 class="section-title">Education (12th)</h2>
+        </div>
+        <div class="card-box edu-container">
+            <!-- Yahan college ki photo ka asli naam lagaya gaya hai -->
+            <img src="images (1).jfif" alt="Deepraj Intermediate College" class="college-img">
+            <div class="edu-details">
+                <h3>Deepraj Intermediate College</h3>
+                <p><strong>Qualification:</strong> Intermediate (12th Pass)</p>
+                <p><strong>Mere Subjects:</strong></p>
+                <div class="subject-list">
+                    <span class="subject-tag">Hindi</span>
+                    <span class="subject-tag">Biology</span>
+                    <span class="subject-tag">Physics</span>
+                    <span class="subject-tag">Chemistry</span>
+                    <span class="subject-tag">English</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="title-center">
+            <h2 class="section-title">COPA Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>MS Office & Data Entry</h3>
+                <p>MS Word, Excel, PowerPoint, aur fast typing/data management.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Web Designing</h3>
+                <p>HTML, CSS, aur JavaScript se responsive websites banana.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Database & Tally</h3>
+                <p>MS Access, SQL basics, aur Tally accounting software.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Computer Hardware</h3>
+                <p>System troubleshooting, Windows installation, aur basic networking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="title-center">
+            <h2 class="section-title">Contact Details</h2>
+        </div>
+        <div class="card-box contact-flex">
+            <div class="contact-info">
+                <p><strong>Name:</strong> Saurabh Bhardwaj</p>
+                <p><strong>Trade:</strong> COPA</p>
+                <p><strong>Contact No.:</strong> <a href="tel:+918808826068" style="color: #0284c7; text-decoration: none;">+91 8808826068</a></p>
+                <p><strong>Address:</strong> Gurwat, Rajapur, Varanasi, Uttar Pradesh</p>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="submitForm(event)">
+                    <input type="text" id="senderName" placeholder="Aapka Naam" required>
+                    <input type="tel" id="senderPhone" placeholder="Mobile Number" required>
+                    <textarea rows="3" id="senderMsg" placeholder="Aapka Message..." required></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">Message Bhejein</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Saurabh Bhardwaj | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const texts = [
+                "Trade: COPA (Computer Operator & Programming Assistant)",
+                "12th Pass - Deepraj Intermediate College",
+                "Web Designing & Office Automation"
+            ];
+            const el = document.getElementById("typing-text");
+            let textIdx = 0;
+            let charIdx = 0;
+
+            function typeLoop() {
+                if (!el) return;
+                const current = texts[textIdx];
+                el.textContent = current.slice(0, charIdx++);
+                if (charIdx <= current.length) {
+                    setTimeout(typeLoop, 70);
+                } else {
+                    setTimeout(() => {
+                        charIdx = 0;
+                        textIdx = (textIdx + 1) % texts.length;
+                        typeLoop();
+                    }, 1500);
+                }
+            }
+            typeLoop();
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+            const btn = document.getElementById("themeToggle");
+            btn.textContent = document.body.classList.contains("dark-mode") ? "☀️ Light" : "🌙 Dark";
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById("senderName").value;
+            const phone = document.getElementById("senderPhone").value;
+            const msg = document.getElementById("senderMsg").value;
+            const whatsappUrl = `https://wa.me/918808826068?text=${encodeURIComponent("Namaste Saurabh, mera naam " + name + " hai. Mobile: " + phone + ". Message: " + msg)}`;
+            window.open(whatsappUrl, "_blank", "noopener");
+        }
+    </script>
+</body>
 </html>
